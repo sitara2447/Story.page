@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --bg:           #0C1B1A;
+    --bg-soft:      #122625;
+    --paper:        #F4ECDD;
+    --rose:         #FF6B5B;
+    --amber:        #FFB347;
+    --mint:         #6FE3B4;
+    --line:         rgba(244,236,221,0.14);
+
+    --font-display: "Fraunces", serif;
+    --font-body:    "Space Grotesk", sans-serif;
+
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 2rem;
+    --space-lg: 4rem;
+    --space-xl: 7rem;
+
+    --rail: 110px;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--bg);
+    color:var(--paper);
+    font-family:var(--font-body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  img{ max-width:100%; display:block; }
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 var(--space-md) 0 calc(var(--rail) + var(--space-md));
+    position:relative;
+  }
+
+  /* ---------- decorative texture ---------- */
+  .grain{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:0.04;
+    z-index:1;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- side rail ---------- */
+  .rail{
+    position:fixed;
+    top:0;
+    left:0;
+    bottom:0;
+    width:var(--rail);
+    border-right:1px solid var(--line);
+    background:var(--bg-soft);
+    z-index:50;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:space-between;
+    padding:var(--space-md) 0;
+  }
+  .rail-brand{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:1.6rem;
+    color:var(--amber);
+    writing-mode:vertical-rl;
+    letter-spacing:0.04em;
+  }
+  .rail-links{
+    display:flex;
+    flex-direction:column;
+    gap:1.6rem;
+    align-items:center;
+  }
+  .rail-links a{
+    font-size:0.72rem;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    color:rgba(244,236,221,0.5);
+    writing-mode:vertical-rl;
+    transition:color 0.2s;
+  }
+  .rail-links a:hover{ color:var(--mint); }
+  .rail-foot{
+    font-size:0.68rem;
+    color:rgba(244,236,221,0.35);
+    writing-mode:vertical-rl;
+    letter-spacing:0.08em;
+  }
+
+  /* ---------- hero ---------- */
+  header.hero{
+    position:relative;
+    padding-top:var(--space-xl);
+    padding-bottom:var(--space-lg);
+    overflow:hidden;
+  }
+  .hero-blob{
+    position:absolute;
+    top:-160px;
+    right:-180px;
+    width:520px;
+    height:520px;
+    border-radius:42% 58% 65% 35%/45% 40% 60% 55%;
+    background:conic-gradient(from 120deg, var(--rose), var(--amber), var(--mint), var(--rose));
+    opacity:0.35;
+    filter:blur(40px);
+    z-index:0;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:0.5em;
+    font-size:0.76rem;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.18em;
+    color:var(--bg);
+    background:var(--mint);
+    padding:0.4em 1em;
+    border-radius:6px;
+    margin-bottom:var(--space-md);
+  }
+  h1.title{
+    position:relative;
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(2.6rem, 6.4vw, 4.6rem);
+    line-height:1.05;
+    letter-spacing:-0.01em;
+    max-width:820px;
+  }
+  h1.title em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--rose);
+  }
+  .hero-sub{
+    margin-top:var(--space-md);
+    font-size:1.15rem;
+    max-width:560px;
+    color:rgba(244,236,221,0.7);
+    border-left:2px solid var(--amber);
+    padding-left:1.1rem;
+  }
+  .hero-meta{
+    margin-top:var(--space-lg);
+    display:flex;
+    align-items:center;
+    gap:var(--space-md);
+  }
+  .avatar{
+    width:60px;
+    height:60px;
+    border-radius:14px;
+    background:var(--mint);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:1.3rem;
+    color:var(--bg);
+    flex-shrink:0;
+    transform:rotate(-4deg);
+  }
+  .hero-meta-text{ font-size:0.92rem; color:rgba(244,236,221,0.55); }
+  .hero-meta-text strong{ color:var(--paper); display:block; font-size:1rem; }
+
+  /* ---------- section shell ---------- */
+  section{
+    padding-top:var(--space-lg);
+    padding-bottom:var(--space-lg);
+    position:relative;
+  }
+  section + section{ border-top:1px solid var(--line); }
+
+  .section-head{
+    display:grid;
+    grid-template-columns:90px 1fr;
+    align-items:end;
+    margin-bottom:var(--space-lg);
+  }
+  .section-num{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:3.4rem;
+    line-height:1;
+    color:transparent;
+    -webkit-text-stroke:1.5px rgba(244,236,221,0.3);
+  }
+  h2{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(1.7rem, 3.6vw, 2.3rem);
+  }
+
+  /* ---------- about / story ---------- */
+  .story-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:var(--space-lg);
+    align-items:start;
+  }
+  .story-grid p{ margin-bottom:var(--space-sm); font-size:1.02rem; color:rgba(244,236,221,0.85); }
+  .pull{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-weight:500;
+    font-size:1.4rem;
+    line-height:1.45;
+    color:var(--amber);
+    background:var(--bg-soft);
+    border-radius:14px;
+    padding:var(--space-md);
+  }
+
+  /* ---------- hobbies ---------- */
+  .chip-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0.7rem;
+  }
+  .chip{
+    font-size:0.92rem;
+    font-weight:500;
+    padding:0.6em 1.2em;
+    border-radius:8px;
+    border:1px solid var(--line);
+    background:var(--bg-soft);
+    transition:transform 0.2s, border-color 0.2s, background 0.2s;
+  }
+  .chip:nth-child(3n+1){ border-color:rgba(255,107,91,0.4); }
+  .chip:nth-child(3n+2){ border-color:rgba(255,179,71,0.4); }
+  .chip:nth-child(3n+3){ border-color:rgba(111,227,180,0.4); }
+  .chip:hover{ transform:translateY(-2px); background:rgba(244,236,221,0.06); }
+
+  /* ---------- tech stack row ---------- */
+  .tech-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0.7rem;
+    margin-bottom:var(--space-lg);
+  }
+  .tech-chip{
+    display:inline-flex;
+    align-items:center;
+    gap:0.55em;
+    font-size:0.92rem;
+    font-weight:600;
+    padding:0.6em 1.1em;
+    border-radius:8px;
+    background:var(--bg-soft);
+    border:1px solid var(--line);
+    transition:transform 0.2s, border-color 0.2s;
+  }
+  .tech-chip:hover{ transform:translateY(-2px); border-color:var(--mint); }
+  .tech-chip .dot{
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    display:inline-block;
+    box-shadow:0 0 8px currentColor;
+  }
+
+  /* ---------- skills / what I'm good at ---------- */
+  .skill-list{
+    display:flex;
+    flex-direction:column;
+    gap:var(--space-sm);
+  }
+  .skill-row{
+    background:var(--bg-soft);
+    border:1px solid var(--line);
+    border-radius:16px;
+    display:grid;
+    grid-template-columns:64px 1fr;
+    gap:var(--space-md);
+    padding:var(--space-md);
+    transition:border-color 0.25s, transform 0.25s;
+  }
+  .skill-row:hover{ border-color:var(--rose); transform:translateX(4px); }
+  .skill-row .tag{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-weight:600;
+    font-size:1.5rem;
+    color:var(--rose);
+  }
+  .skill-row h3{
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:1.08rem;
+    margin-bottom:0.3em;
+    color:var(--paper);
+  }
+  .skill-row p{ font-size:0.95rem; color:rgba(244,236,221,0.6); max-width:540px; }
+
+  /* ---------- goals ---------- */
+  .goals{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:var(--space-md);
+  }
+  .goal-card{
+    background:transparent;
+    border:1px dashed var(--line);
+    border-radius:4px;
+    padding:var(--space-md);
+    transition:border-color 0.25s, background 0.25s;
+  }
+  .goal-card:hover{ border-color:var(--amber); border-style:solid; background:var(--bg-soft); }
+  .goal-card .mark{
+    width:32px; height:32px;
+    border-radius:50%;
+    border:1.5px solid var(--mint);
+    color:var(--mint);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display);
+    font-style:italic;
+    font-weight:600;
+    margin-bottom:var(--space-sm);
+  }
+  .goal-card h3{ font-size:1.02rem; font-weight:600; margin-bottom:0.4em; color:var(--paper); }
+  .goal-card p{ font-size:0.9rem; color:rgba(244,236,221,0.6); }
+
+  /* ---------- quote ---------- */
+  .quote-block{
+    max-width:680px;
+  }
+  .quote-block .mark-quote{
+    font-family:var(--font-display);
+    font-size:3.4rem;
+    color:var(--rose);
+    line-height:1;
+  }
+  .quote-block p{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(1.3rem, 3vw, 1.8rem);
+    line-height:1.45;
+    color:var(--paper);
+  }
+  .quote-block span{
+    display:block;
+    margin-top:var(--space-sm);
+    font-family:var(--font-body);
+    font-style:normal;
+    font-size:0.85rem;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    color:rgba(244,236,221,0.45);
+  }
+
+  /* ---------- contact ---------- */
+  .contact-shell{
+    background:var(--bg-soft);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:var(--space-lg) var(--space-lg);
+    position:relative;
+    overflow:hidden;
+  }
+  .contact-shell::before{
+    content:"";
+    position:absolute;
+    top:-100px; right:-100px;
+    width:280px; height:280px;
+    border-radius:50%;
+    background:radial-gradient(circle, var(--amber), transparent 70%);
+    opacity:0.4;
+  }
+  .contact-shell h2{ color:var(--paper); position:relative; }
+  .contact-shell .hero-sub{ color:rgba(244,236,221,0.65); position:relative; border-left-color:var(--mint); }
+  .contact-links{
+    position:relative;
+    display:flex;
+    gap:var(--space-sm);
+    flex-wrap:wrap;
+    margin-top:var(--space-lg);
+  }
+  .contact-links a{
+    display:flex;
+    align-items:center;
+    gap:0.5em;
+    font-size:0.92rem;
+    font-weight:600;
+    padding:0.75em 1.5em;
+    border-radius:8px;
+    border:1px solid var(--line);
+    background:var(--bg);
+    transition:background 0.2s, transform 0.2s, border-color 0.2s;
+  }
+  .contact-links a:hover{ background:rgba(244,236,221,0.07); transform:translateY(-2px); border-color:var(--rose); }
+  .contact-links svg{ width:18px; height:18px; }
+
+  footer{
+    padding:var(--space-lg) 0;
+    font-size:0.82rem;
+    color:rgba(244,236,221,0.35);
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:760px){
+    :root{ --rail: 0px; }
+    .rail{ display:none; }
+    .wrap{ padding:0 var(--space-sm); }
+    .story-grid{ grid-template-columns:1fr; }
+    .goals{ grid-template-columns:1fr; }
+    .skill-row{ grid-template-columns:1fr; gap:0.4rem; }
+    .section-head{ grid-template-columns:50px 1fr; }
+    .section-num{ font-size:2.2rem; }
+    .contact-shell{ padding:var(--space-md); border-radius:14px; }
+  }
+
+  /* ---------- reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ transition:none !important; }
+  }
+
+  /* ---------- focus visibility ---------- */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--rose);
+    outline-offset:3px;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<nav class="rail">
+  <span class="rail-brand">Naintara</span>
+  <div class="rail-links">
+    <a href="#story">Story</a>
+    <a href="#skills">Skills</a>
+    <a href="#goals">Goals</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <span class="rail-foot">2026</span>
+</nav>
+
+<header class="hero">
+  <div class="hero-blob"></div>
+  <div class="wrap">
+    <span class="eyebrow">My Story</span>
+    <h1 class="title">Still figuring it out, <em>on purpose.</em></h1>
+    <p class="hero-sub">Welcome to my corner of the internet — a quick look at who I am, what I love doing, and where I'm headed next.</p>
+
+    <div class="hero-meta">
+      <div class="avatar">N</div>
+      <div class="hero-meta-text">
+        <strong>Naintara</strong>
+        Student · Designer-in-training · Punjab, Pakistan
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="story">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2>About Me</h2>
+    </div>
+    <div class="story-grid">
+      <div>
+        <p>I'm a student who's endlessly curious about how things are built — websites, stories, ideas. I started this project as a class assignment, but somewhere along the way it turned into something I actually wanted to get right.</p>
+        <p>I grew up believing that learning by doing beats learning by waiting, so most of what I know came from just trying things, breaking them, and trying again.</p>
+      </div>
+      <p class="pull">"I'd rather build something imperfect than wait until I feel ready."</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>Things I Love</h2>
+    </div>
+    <div class="chip-row">
+      <span class="chip">Web Design</span>
+      <span class="chip">Photography</span>
+      <span class="chip">Sketching</span>
+      <span class="chip">Short Films</span>
+      <span class="chip">Reading</span>
+      <span class="chip">Coding</span>
+      <span class="chip">Music</span>
+      <span class="chip">Travel Vlogs</span>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>What I'm Good At</h2>
+    </div>
+
+    <div class="tech-row">
+      <span class="tech-chip"><span class="dot" style="background:#E54D26;"></span>HTML</span>
+      <span class="tech-chip"><span class="dot" style="background:#2965F1;"></span>CSS</span>
+      <span class="tech-chip"><span class="dot" style="background:#F0DB4F;"></span>JavaScript</span>
+      <span class="tech-chip"><span class="dot" style="background:#61DAFB;"></span>React</span>
+    </div>
+
+    <div class="skill-list">
+      <div class="skill-row">
+        <span class="tag">01</span>
+        <div>
+          <h3>Building pages like this one</h3>
+          <p>I've designed and coded several HTML/CSS profile and project pages — each one a little more polished than the last.</p>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="tag">02</span>
+        <div>
+          <h3>Turning rough ideas into clean layouts</h3>
+          <p>Give me a vague idea and I'll usually come back with a wireframe, a color palette, and a plan.</p>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="tag">03</span>
+        <div>
+          <h3>Sticking with a project till it's done</h3>
+          <p>I'm not the fastest, but I finish what I start — even the parts that get boring halfway through.</p>
+        </div>
+      </div>
+      <div class="skill-row">
+        <span class="tag">04</span>
+        <div>
+          <h3>Building real projects with HTML, CSS, JavaScript &amp; React</h3>
+          <p>I don't just design pages — I build working projects too, from static HTML/CSS sites to interactive ones powered by JavaScript and React.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="goals">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2>Where I'm Headed</h2>
+    </div>
+    <div class="goals">
+      <div class="goal-card">
+        <div class="mark">a</div>
+        <h3>Get better at design</h3>
+        <p>Keep learning color, layout, and typography until it feels instinctive.</p>
+      </div>
+      <div class="goal-card">
+        <div class="mark">b</div>
+        <h3>Build a real portfolio</h3>
+        <p>Turn class projects like this into a body of work I'm proud to show.</p>
+      </div>
+      <div class="goal-card">
+        <div class="mark">c</div>
+        <h3>Work with people</h3>
+        <p>Take on small freelance projects and actually help someone solve a problem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="quote-block">
+      <span class="mark-quote">"</span>
+      <p>You don't have to be great to start, but you have to start to be great.</p>
+      <span>— A note to myself</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-shell">
+      <span class="eyebrow" style="border-color:rgba(251,246,239,0.4); color:var(--gold);">Let's Connect</span>
+      <h2>Interested in working together?</h2>
+      <p class="hero-sub">I'm always open to feedback, collaborations, or just a friendly hello. Reach out on whichever platform you like best.</p>
+      <div class="contact-links">
+        <a href="https://instagram.com/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></svg>
+          Instagram
+        </a>
+        <a href="https://wa.me/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 1 1-3.8-7M21 11.5L21 3l-4.8 1.3"/><path d="M7.5 8.5c.3 3.5 3 6.5 6.5 7l1-2-2.7-1.3-1 1.2A6.6 6.6 0 0 1 8.6 9.7l1.2-1L8.5 6z"/></svg>
+          WhatsApp
+        </a>
+        <a href="https://tiktok.com/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 4v9.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c0 2.2 1.8 4 4 4"/></svg>
+          TikTok
+        </a>
+        <a href="mailto:hello@example.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>
+          Email
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Made with care · My Story · 2026
+</footer>
+
+</body>
+</html>
